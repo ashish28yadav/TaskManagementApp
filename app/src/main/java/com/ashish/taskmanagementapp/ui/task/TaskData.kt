@@ -4,7 +4,7 @@ import androidx.compose.ui.graphics.Color
 import com.ashish.taskmanagementapp.R
 
 /**
- * Data models for Today's Tasks Screen, structured for future Room DB & ViewModel integration.
+ * Data models for Today's Tasks Screen using clean descriptive icon resources.
  */
 data class DateItem(
     val id: String,
@@ -53,7 +53,7 @@ object TaskSampleData {
             title = "Market Research",
             time = "10:00 AM",
             status = TaskStatus.DONE,
-            iconRes = R.drawable.briefcase,
+            iconRes = R.drawable.ic_briefcase,
             iconTint = Color(0xFFFF527B),
             iconBackgroundColor = Color(0xFFFFEAEF)
         ),
@@ -63,7 +63,7 @@ object TaskSampleData {
             title = "Competitive Analysis",
             time = "12:00 PM",
             status = TaskStatus.IN_PROGRESS,
-            iconRes = R.drawable.briefcase,
+            iconRes = R.drawable.ic_briefcase,
             iconTint = Color(0xFFFF527B),
             iconBackgroundColor = Color(0xFFFFEAEF)
         ),
@@ -73,7 +73,7 @@ object TaskSampleData {
             title = "Create Low-fidelity Wireframe",
             time = "07:00 PM",
             status = TaskStatus.TO_DO,
-            iconRes = R.drawable.useroctagon,
+            iconRes = R.drawable.ic_user_octagon,
             iconTint = Color(0xFF6C38FF),
             iconBackgroundColor = Color(0xFFEAE5FF)
         ),
@@ -83,7 +83,7 @@ object TaskSampleData {
             title = "How to pitch a Design Sprint",
             time = "09:00 PM",
             status = TaskStatus.TO_DO,
-            iconRes = R.drawable.book,
+            iconRes = R.drawable.ic_book,
             iconTint = Color(0xFFFF8A00),
             iconBackgroundColor = Color(0xFFFFE8D6)
         )

@@ -90,7 +90,7 @@ fun TaskTopAppBar(
             contentAlignment = Alignment.Center
         ) {
             Image(
-                painter = painterResource(id = R.drawable.img),
+                painter = painterResource(id = R.drawable.ic_notification_bell),
                 contentDescription = "Notifications",
                 modifier = Modifier.size(28.dp)
             )

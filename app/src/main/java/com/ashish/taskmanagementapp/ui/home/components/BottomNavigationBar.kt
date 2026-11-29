@@ -31,7 +31,7 @@ import com.ashish.taskmanagementapp.ui.home.NavTab
 import com.ashish.taskmanagementapp.ui.theme.AppColors
 
 /**
- * Figma-generated Bottom Navigation Group component using original PNG icon assets.
+ * Figma-generated Bottom Navigation Group component using clean descriptive PNG icon assets.
  */
 @Composable
 fun Group5(modifier: Modifier = Modifier) {
@@ -70,7 +70,7 @@ fun Group5(modifier: Modifier = Modifier) {
         )
 
         Image(
-            painter = painterResource(id = R.drawable.img_6),
+            painter = painterResource(id = R.drawable.ic_nav_document),
             contentDescription = "vuesax/bulk/document-text",
             modifier = Modifier
                 .align(alignment = Alignment.TopStart)
@@ -88,7 +88,7 @@ fun Group5(modifier: Modifier = Modifier) {
         )
 
         Image(
-            painter = painterResource(id = R.drawable.img_5),
+            painter = painterResource(id = R.drawable.ic_nav_calendar),
             contentDescription = "vuesax/bold/calendar",
             modifier = Modifier
                 .align(alignment = Alignment.TopStart)
@@ -97,7 +97,7 @@ fun Group5(modifier: Modifier = Modifier) {
         )
 
         Image(
-            painter = painterResource(id = R.drawable.img_4),
+            painter = painterResource(id = R.drawable.ic_nav_home),
             contentDescription = "vuesax/bulk/home",
             modifier = Modifier
                 .align(alignment = Alignment.TopStart)
@@ -114,7 +114,7 @@ private fun Group5Preview() {
 }
 
 /**
- * Responsive, interactive Bottom Navigation Bar Composable utilizing original PNG icon assets.
+ * Responsive, interactive Bottom Navigation Bar Composable utilizing clean descriptive PNG icon assets.
  */
 @Composable
 fun BottomNavigationBar(
@@ -152,16 +152,16 @@ fun BottomNavigationBar(
                 horizontalArrangement = Arrangement.SpaceAround,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Home Tab (img_4.png)
+                // Home Tab (ic_nav_home)
                 NavItem(
-                    iconRes = R.drawable.img_4,
+                    iconRes = R.drawable.ic_nav_home,
                     isSelected = selectedTab == NavTab.HOME,
                     onClick = { onTabSelected(NavTab.HOME) }
                 )
 
-                // Calendar Tab (img_5.png)
+                // Calendar Tab (ic_nav_calendar)
                 NavItem(
-                    iconRes = R.drawable.img_5,
+                    iconRes = R.drawable.ic_nav_calendar,
                     isSelected = selectedTab == NavTab.CALENDAR,
                     onClick = { onTabSelected(NavTab.CALENDAR) }
                 )
@@ -169,9 +169,9 @@ fun BottomNavigationBar(
                 // Spacer for central floating Add button
                 Box(modifier = Modifier.size(52.dp))
 
-                // Documents Tab (img_6.png)
+                // Documents Tab (ic_nav_document)
                 NavItem(
-                    iconRes = R.drawable.img_6,
+                    iconRes = R.drawable.ic_nav_document,
                     isSelected = selectedTab == NavTab.DOCUMENTS,
                     onClick = { onTabSelected(NavTab.DOCUMENTS) }
                 )

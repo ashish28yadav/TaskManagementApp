@@ -27,7 +27,7 @@ import com.ashish.taskmanagementapp.ui.theme.AppColors
 import com.ashish.taskmanagementapp.ui.theme.AppTypes
 
 /**
- * Top Profile Section Composable rendering original notification bell PNG asset (img.png)
+ * Top Profile Section Composable rendering notification bell PNG asset (ic_notification_bell.png)
  * and Livia Vaccaro circular profile picture.
  */
 @Composable
@@ -76,7 +76,7 @@ fun ProfileHeader(
             )
         }
 
-        // Notification Bell Icon rendered using direct Image PNG asset (img.png)
+        // Notification Bell Icon rendered using ic_notification_bell.png
         Box(
             modifier = Modifier
                 .size(40.dp)
@@ -85,7 +85,7 @@ fun ProfileHeader(
             contentAlignment = Alignment.Center
         ) {
             Image(
-                painter = painterResource(id = R.drawable.img),
+                painter = painterResource(id = R.drawable.ic_notification_bell),
                 contentDescription = "Notifications",
                 modifier = Modifier.size(28.dp)
             )
