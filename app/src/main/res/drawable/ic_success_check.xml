@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <!-- Outer Circle -->
+    <path
+        android:fillColor="#5E3BF6"
+        android:pathData="M36,0 A36,36 0 1,0 36,72 A36,36 0 1,0 36,0 Z"/>
+    <!-- White Checkmark -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,50 L18,38 L22.2,33.8 L30,41.6 L49.8,21.8 L54,26 Z"/>
+</vector>

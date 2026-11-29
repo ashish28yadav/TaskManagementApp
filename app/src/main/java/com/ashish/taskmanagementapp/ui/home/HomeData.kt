@@ -1,5 +1,6 @@
 package com.ashish.taskmanagementapp.ui.home
 
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.graphics.Color
 import com.ashish.taskmanagementapp.R
 
@@ -44,12 +45,12 @@ enum class NavTab {
 }
 
 /**
- * Sample Data using user's renamed PNG image assets (briefcase.png, user_octagon.png).
+ * Sample Data Manager with dynamic list mutation support.
  */
 object HomeSampleData {
     val sampleUser = UserProfile()
 
-    val sampleProjects = listOf(
+    val sampleProjects = mutableStateListOf(
         ProjectItem(
             id = "1",
             category = "Office Project",
@@ -85,7 +86,7 @@ object HomeSampleData {
         )
     )
 
-    val sampleTaskGroups = listOf(
+    val sampleTaskGroups = mutableStateListOf(
         TaskGroupItem(
             id = "g1",
             title = "Office Project",
@@ -127,4 +128,19 @@ object HomeSampleData {
             iconBackgroundColor = Color(0xFFFFFDE7)
         )
     )
+
+    fun addNewProject(taskGroup: String, projectName: String) {
+        val newProject = ProjectItem(
+            id = System.currentTimeMillis().toString(),
+            category = taskGroup,
+            title = projectName,
+            progress = 0.05f,
+            progressColor = Color(0xFF007AFF),
+            iconRes = R.drawable.briefcase,
+            iconTint = Color(0xFFFF527B),
+            backgroundColor = Color(0xFFE8F4FE),
+            iconBackgroundColor = Color(0xFFFFEAEF)
+        )
+        sampleProjects.add(0, newProject)
+    }
 }

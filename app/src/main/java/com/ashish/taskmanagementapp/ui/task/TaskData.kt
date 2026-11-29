@@ -1,5 +1,6 @@
 package com.ashish.taskmanagementapp.ui.task
 
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.graphics.Color
 import com.ashish.taskmanagementapp.R
 
@@ -46,7 +47,7 @@ object TaskSampleData {
 
     val sampleFilterTabs = listOf("All", "To do", "In Progress", "Completed")
 
-    val sampleTasks = listOf(
+    val sampleTasks = mutableStateListOf(
         TaskItem(
             id = "t1",
             projectCategory = "Grocery shopping app design",
@@ -88,4 +89,17 @@ object TaskSampleData {
             iconBackgroundColor = Color(0xFFFFE8D6)
         )
     )
+
+    fun toggleTaskStatus(taskId: String) {
+        val index = sampleTasks.indexOfFirst { it.id == taskId }
+        if (index != -1) {
+            val currentTask = sampleTasks[index]
+            val nextStatus = when (currentTask.status) {
+                TaskStatus.TO_DO -> TaskStatus.IN_PROGRESS
+                TaskStatus.IN_PROGRESS -> TaskStatus.DONE
+                TaskStatus.DONE -> TaskStatus.TO_DO
+            }
+            sampleTasks[index] = currentTask.copy(status = nextStatus)
+        }
+    }
 }

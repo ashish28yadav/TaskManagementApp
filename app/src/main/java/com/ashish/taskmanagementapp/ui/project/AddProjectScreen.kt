@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.sp
 import com.ashish.taskmanagementapp.ui.project.components.AddProjectTopAppBar
 import com.ashish.taskmanagementapp.ui.project.components.DatePickerField
 import com.ashish.taskmanagementapp.ui.project.components.DescriptionInputField
+import com.ashish.taskmanagementapp.ui.project.components.ProjectCreatedSuccessDialog
 import com.ashish.taskmanagementapp.ui.project.components.ProjectLogoField
 import com.ashish.taskmanagementapp.ui.project.components.ProjectNameInputField
 import com.ashish.taskmanagementapp.ui.project.components.TaskGroupDropdownField
@@ -47,7 +48,7 @@ import com.ashish.taskmanagementapp.ui.theme.TaskManagementAppTheme
 /**
  * Add Project Screen Composable matching target design image.
  * Assembles TopBar, TaskGroupDropdown, ProjectNameInput, DescriptionInput,
- * Start/End DatePickers, ProjectLogoField, and Add Project CTA Button.
+ * Start/End DatePickers, ProjectLogoField, Add Project CTA Button, and Success Dialog.
  */
 @Composable
 fun AddProjectScreen(
@@ -63,6 +64,7 @@ fun AddProjectScreen(
     var description by remember { mutableStateOf(initialState.description) }
     var startDate by remember { mutableStateOf(initialState.startDate) }
     var endDate by remember { mutableStateOf(initialState.endDate) }
+    var showSuccessDialog by remember { mutableStateOf(false) }
 
     Box(
         modifier = modifier
@@ -134,7 +136,14 @@ fun AddProjectScreen(
                 TaskGroupDropdownField(
                     selectedGroup = taskGroup,
                     iconRes = initialState.taskGroupIconRes,
-                    onClick = { /* Task Group Selector */ }
+                    onClick = {
+                        // Cycle Task Groups
+                        taskGroup = when (taskGroup) {
+                            "Work" -> "Personal"
+                            "Personal" -> "Study"
+                            else -> "Work"
+                        }
+                    }
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -209,15 +218,9 @@ fun AddProjectScreen(
                             .clickable(
                                 role = Role.Button,
                                 onClick = {
-                                    onAddProjectClick(
-                                        ProjectFormState(
-                                            taskGroup = taskGroup,
-                                            projectName = projectName,
-                                            description = description,
-                                            startDate = startDate,
-                                            endDate = endDate
-                                        )
-                                    )
+                                    if (projectName.isNotBlank()) {
+                                        showSuccessDialog = true
+                                    }
                                 }
                             ),
                         contentAlignment = Alignment.Center
@@ -234,6 +237,25 @@ fun AddProjectScreen(
                     }
                 }
             }
+        }
+
+        // Success Dialog Overlay
+        if (showSuccessDialog) {
+            ProjectCreatedSuccessDialog(
+                projectName = projectName,
+                onDismiss = {
+                    showSuccessDialog = false
+                    onAddProjectClick(
+                        ProjectFormState(
+                            taskGroup = taskGroup,
+                            projectName = projectName,
+                            description = description,
+                            startDate = startDate,
+                            endDate = endDate
+                        )
+                    )
+                }
+            )
         }
     }
 }
