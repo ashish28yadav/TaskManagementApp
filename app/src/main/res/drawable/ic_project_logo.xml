@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="44dp"
+    android:height="44dp"
+    android:viewportWidth="44"
+    android:viewportHeight="44">
+    <!-- Teal Circle Background -->
+    <path
+        android:fillColor="#009688"
+        android:pathData="M22,0 A22,22 0 1,0 22,44 A22,22 0 1,0 22,0 Z"/>
+    <!-- Orange Logo Badge -->
+    <path
+        android:fillColor="#FF5722"
+        android:pathData="M22,10 A12,12 0 1,0 22,34 A12,12 0 1,0 22,10 Z"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M16,20 H28 V24 H16 Z M18,22 H26 V23 H18 Z"/>
+</vector>

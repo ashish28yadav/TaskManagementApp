@@ -15,6 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.ashish.taskmanagementapp.ui.home.HomeScreen
 import com.ashish.taskmanagementapp.ui.home.NavTab
+import com.ashish.taskmanagementapp.ui.project.AddProjectScreen
 import com.ashish.taskmanagementapp.ui.start.LetsStartScreen
 import com.ashish.taskmanagementapp.ui.task.TodaysTasksScreen
 import com.ashish.taskmanagementapp.ui.theme.TaskManagementAppTheme
@@ -53,7 +54,7 @@ class MainActivity : ComponentActivity() {
                                     Toast.makeText(this, "Task Group: ${taskGroup.title}", Toast.LENGTH_SHORT).show()
                                 },
                                 onAddClick = {
-                                    Toast.makeText(this, "Create New Task clicked", Toast.LENGTH_SHORT).show()
+                                    currentScreen = "add_project"
                                 },
                                 onTabSelected = { tab ->
                                     if (tab == NavTab.CALENDAR) {
@@ -77,7 +78,7 @@ class MainActivity : ComponentActivity() {
                                     Toast.makeText(this, "Selected Task: ${task.title}", Toast.LENGTH_SHORT).show()
                                 },
                                 onAddClick = {
-                                    Toast.makeText(this, "Create New Task clicked", Toast.LENGTH_SHORT).show()
+                                    currentScreen = "add_project"
                                 },
                                 onTabSelected = { tab ->
                                     if (tab == NavTab.HOME) {
@@ -85,6 +86,24 @@ class MainActivity : ComponentActivity() {
                                     } else {
                                         Toast.makeText(this, "Navigated to: ${tab.name}", Toast.LENGTH_SHORT).show()
                                     }
+                                }
+                            )
+                        }
+                        "add_project" -> {
+                            AddProjectScreen(
+                                modifier = Modifier.padding(innerPadding),
+                                onBackClick = {
+                                    currentScreen = "home"
+                                },
+                                onNotificationClick = {
+                                    Toast.makeText(this, "Notifications clicked", Toast.LENGTH_SHORT).show()
+                                },
+                                onChangeLogoClick = {
+                                    Toast.makeText(this, "Change Logo clicked", Toast.LENGTH_SHORT).show()
+                                },
+                                onAddProjectClick = { form ->
+                                    Toast.makeText(this, "Project '${form.projectName}' Created!", Toast.LENGTH_SHORT).show()
+                                    currentScreen = "home"
                                 }
                             )
                         }

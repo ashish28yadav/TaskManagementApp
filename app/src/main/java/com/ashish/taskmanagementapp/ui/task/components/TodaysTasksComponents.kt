@@ -1,6 +1,5 @@
 package com.ashish.taskmanagementapp.ui.task.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -39,7 +38,7 @@ import com.ashish.taskmanagementapp.ui.theme.AppColors
 import com.ashish.taskmanagementapp.ui.theme.AppTypes
 
 /**
- * Top Bar Composable for Today's Tasks Screen.
+ * Top Bar Composable for Today's Tasks Screen with back button, title, and top-right notification bell icon.
  */
 @Composable
 fun TaskTopAppBar(
@@ -81,7 +80,7 @@ fun TaskTopAppBar(
             modifier = Modifier.weight(1f)
         )
 
-        // Notification Bell Icon with Purple Dot
+        // Notification Bell Icon with Purple Dot in Top Right
         Box(
             modifier = Modifier
                 .size(40.dp)
@@ -89,10 +88,20 @@ fun TaskTopAppBar(
                 .clickable(onClick = onNotificationClick),
             contentAlignment = Alignment.Center
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.ic_notification_bell),
+            Icon(
+                painter = painterResource(id = R.drawable.notification),
                 contentDescription = "Notifications",
-                modifier = Modifier.size(28.dp)
+                tint = AppColors.color_Color_Black,
+                modifier = Modifier.size(24.dp)
+            )
+
+            Box(
+                modifier = Modifier
+                    .size(8.dp)
+                    .align(Alignment.TopEnd)
+                    .padding(top = 2.dp, end = 2.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFF5E3BF6))
             )
         }
     }
