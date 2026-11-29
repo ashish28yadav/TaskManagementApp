@@ -1,5 +1,6 @@
 package com.ashish.taskmanagementapp.ui.task.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -88,11 +89,10 @@ fun TaskTopAppBar(
                 .clickable(onClick = onNotificationClick),
             contentAlignment = Alignment.Center
         ) {
-            Icon(
-                painter = painterResource(id = R.drawable.notification),
+            Image(
+                painter = painterResource(id = R.drawable.home),
                 contentDescription = "Notifications",
-                tint = AppColors.color_Color_Black,
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(28.dp)
             )
 
             Box(

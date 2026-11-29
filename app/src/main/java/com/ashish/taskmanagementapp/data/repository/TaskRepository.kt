@@ -5,7 +5,6 @@ import com.ashish.taskmanagementapp.R
 import com.ashish.taskmanagementapp.data.remote.NetworkClient
 import com.ashish.taskmanagementapp.data.remote.TaskApiService
 import com.ashish.taskmanagementapp.data.remote.dto.ProjectDto
-import com.ashish.taskmanagementapp.data.remote.dto.TaskItemDto
 import com.ashish.taskmanagementapp.ui.home.HomeSampleData
 import com.ashish.taskmanagementapp.ui.home.ProjectItem
 import com.ashish.taskmanagementapp.ui.home.TaskGroupItem
@@ -47,7 +46,7 @@ class TaskRepository(
                     title = dto.title,
                     progress = dto.progress,
                     progressColor = parseColorHex(dto.progressColorHex, Color(0xFF007AFF)),
-                    iconRes = parseIconRes(dto.iconResName, R.drawable.ic_briefcase),
+                    iconRes = parseIconRes(dto.iconResName, R.drawable.profile2user),
                     iconTint = parseColorHex(dto.progressColorHex, Color(0xFFFF527B)),
                     backgroundColor = parseColorHex(dto.backgroundColorHex, Color(0xFFE8F4FE)),
                     iconBackgroundColor = parseColorHex(dto.iconBackgroundColorHex, Color(0xFFFFEAEF))
@@ -89,7 +88,7 @@ class TaskRepository(
                     title = dto.title,
                     time = dto.time,
                     status = parseTaskStatus(dto.status),
-                    iconRes = parseIconRes(dto.iconResName, R.drawable.ic_briefcase),
+                    iconRes = parseIconRes(dto.iconResName, R.drawable.profile2user),
                     iconTint = parseColorHex(dto.iconTintHex, Color(0xFFFF527B)),
                     iconBackgroundColor = parseColorHex(dto.iconBackgroundColorHex, Color(0xFFFFEAEF))
                 )
@@ -126,9 +125,9 @@ class TaskRepository(
 
     private fun parseIconRes(resName: String?, defaultRes: Int): Int {
         return when (resName) {
-            "ic_briefcase" -> R.drawable.ic_briefcase
-            "ic_user_octagon" -> R.drawable.ic_user_octagon
-            "ic_book" -> R.drawable.ic_book
+            "ic_briefcase" -> R.drawable.profile2user
+            "ic_user_octagon" -> R.drawable.briefcase
+            "ic_book" -> R.drawable.user_octagon
             else -> defaultRes
         }
     }

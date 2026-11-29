@@ -4,12 +4,12 @@ import androidx.compose.ui.graphics.Color
 import com.ashish.taskmanagementapp.R
 
 /**
- * Data models for Home Dashboard utilizing clean vector resources.
+ * Data models for Home Dashboard utilizing user's renamed PNG icon resources.
  */
 data class UserProfile(
     val name: String = "Livia Vaccaro",
     val greeting: String = "Hello!",
-    val profileImageRes: Int = R.drawable.profile_user,
+    val profileImageRes: Int = R.drawable.female,
     val hasNotifications: Boolean = true
 )
 
@@ -44,7 +44,7 @@ enum class NavTab {
 }
 
 /**
- * Sample Data matching target design screenshot.
+ * Sample Data using user's renamed PNG image assets (briefcase.png, user_octagon.png).
  */
 object HomeSampleData {
     val sampleUser = UserProfile()
@@ -67,7 +67,7 @@ object HomeSampleData {
             title = "Uber Eats redesign\nchallange",
             progress = 0.52f,
             progressColor = Color(0xFFFF6B4A),
-            iconRes = R.drawable.useroctagon,
+            iconRes = R.drawable.user_octagon,
             iconTint = Color(0xFFFF6B4A),
             backgroundColor = Color(0xFFFFF0E6),
             iconBackgroundColor = Color(0xFFFFE5D9)
@@ -78,7 +78,7 @@ object HomeSampleData {
             title = "Jetpack Compose\nMasterclass",
             progress = 0.87f,
             progressColor = Color(0xFF7E57C2),
-            iconRes = R.drawable.book,
+            iconRes = R.drawable.user_octagon,
             iconTint = Color(0xFF7E57C2),
             backgroundColor = Color(0xFFF3E8FF),
             iconBackgroundColor = Color(0xFFE2CCFF)
@@ -102,7 +102,7 @@ object HomeSampleData {
             taskCount = 30,
             progress = 0.52f,
             progressColor = Color(0xFF6C38FF),
-            iconRes = R.drawable.useroctagon,
+            iconRes = R.drawable.user_octagon,
             iconTint = Color(0xFF6C38FF),
             iconBackgroundColor = Color(0xFFEAE5FF)
         ),
@@ -112,7 +112,7 @@ object HomeSampleData {
             taskCount = 30,
             progress = 0.87f,
             progressColor = Color(0xFFFF8A00),
-            iconRes = R.drawable.book,
+            iconRes = R.drawable.user_octagon,
             iconTint = Color(0xFFFF8A00),
             iconBackgroundColor = Color(0xFFFFE8D6)
         ),
@@ -122,7 +122,7 @@ object HomeSampleData {
             taskCount = 3,
             progress = 0.87f,
             progressColor = Color(0xFFECB800),
-            iconRes = R.drawable.book,
+            iconRes = R.drawable.user_octagon,
             iconTint = Color(0xFFECB800),
             iconBackgroundColor = Color(0xFFFFFDE7)
         )

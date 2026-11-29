@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -30,8 +29,8 @@ import com.ashish.taskmanagementapp.ui.theme.AppColors
 import com.ashish.taskmanagementapp.ui.theme.AppTypes
 
 /**
- * Top Profile Section Composable rendering notification bell icon (R.drawable.notification)
- * with purple indicator dot in top right corner, and Livia Vaccaro circular profile picture.
+ * Top Profile Section Composable rendering user's notification bell PNG asset (home.png)
+ * and Livia Vaccaro circular profile picture.
  */
 @Composable
 fun ProfileHeader(
@@ -79,7 +78,7 @@ fun ProfileHeader(
             )
         }
 
-        // Notification Bell Icon with Purple Indicator Dot in Top Right
+        // Notification Bell Icon rendered using home.png
         Box(
             modifier = Modifier
                 .size(40.dp)
@@ -87,11 +86,10 @@ fun ProfileHeader(
                 .clickable(onClick = onNotificationClick),
             contentAlignment = Alignment.Center
         ) {
-            Icon(
-                painter = painterResource(id = R.drawable.notification),
+            Image(
+                painter = painterResource(id = R.drawable.home),
                 contentDescription = "Notifications",
-                tint = AppColors.color_Color_Black,
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(28.dp)
             )
 
             if (userProfile.hasNotifications) {

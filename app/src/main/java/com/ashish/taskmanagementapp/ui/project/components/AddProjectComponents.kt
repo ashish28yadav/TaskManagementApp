@@ -35,7 +35,7 @@ import com.ashish.taskmanagementapp.ui.theme.AppColors
 import com.ashish.taskmanagementapp.ui.theme.AppTypes
 
 /**
- * Top Bar Composable for Add Project Screen.
+ * Top Bar Composable for Add Project Screen using user's renamed PNG notification bell (home.png).
  */
 @Composable
 fun AddProjectTopAppBar(
@@ -85,11 +85,10 @@ fun AddProjectTopAppBar(
                 .clickable(onClick = onNotificationClick),
             contentAlignment = Alignment.Center
         ) {
-            Icon(
-                painter = painterResource(id = R.drawable.notification),
+            Image(
+                painter = painterResource(id = R.drawable.home),
                 contentDescription = "Notifications",
-                tint = AppColors.color_Color_Black,
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(28.dp)
             )
 
             Box(
@@ -135,10 +134,9 @@ fun TaskGroupDropdownField(
                     .background(Color(0xFFFFEAEF)),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(
+                Image(
                     painter = painterResource(id = iconRes),
                     contentDescription = "Task Group",
-                    tint = Color(0xFFFF527B),
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -290,11 +288,10 @@ fun DatePickerField(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Purple Calendar Icon
-            Icon(
+            // Calendar PNG Icon
+            Image(
                 painter = painterResource(id = R.drawable.calendar),
                 contentDescription = label,
-                tint = Color(0xFF5E3BF6),
                 modifier = Modifier.size(22.dp)
             )
 
