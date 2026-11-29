@@ -1,5 +1,11 @@
 package com.ashish.taskmanagementapp.ui.start
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -22,6 +28,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
@@ -44,8 +51,8 @@ import com.ashish.taskmanagementapp.ui.theme.TaskManagementAppTheme
 
 /**
  * Start Screen / Onboarding Landing Page for Task Management Application.
- * Mapped to match design specifications with prominent, perfectly proportioned
- * 3D illustrations, typography, soft background gradient glows, and responsive layout.
+ * Features subtle, independent floating animations for all surrounding 3D elements
+ * while keeping the central female hero image perfectly stationary.
  */
 @Composable
 fun LetsStartScreen(
@@ -64,6 +71,31 @@ fun LetsStartScreen(
 
         // Responsive scaling factor based on screen width
         val scale = (maxWidth / designWidth).coerceAtLeast(1f)
+
+        // --- SUBTLE FLOATING ANIMATIONS FOR SURROUNDING ELEMENTS ---
+        val infiniteTransition = rememberInfiniteTransition(label = "floating_icons_transition")
+
+        // Phase 1 floating offset (2400ms duration)
+        val float1 by infiniteTransition.animateFloat(
+            initialValue = -6f,
+            targetValue = 6f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 2400, easing = FastOutSlowInEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "float1"
+        )
+
+        // Phase 2 staggered floating offset (2800ms duration)
+        val float2 by infiniteTransition.animateFloat(
+            initialValue = 6f,
+            targetValue = -6f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 2800, easing = FastOutSlowInEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "float2"
+        )
 
         Box(
             modifier = Modifier
@@ -167,109 +199,109 @@ fun LetsStartScreen(
                     )
             )
 
-            // --- 2. PROMINENT FLOATING ILLUSTRATIONS & DECORATIVE ELEMENTS ---
+            // --- 2. FLOATING SURROUNDING ILLUSTRATIONS & DECORATIVE ELEMENTS ---
 
-            // Top Stopwatch Illustration
+            // Top Stopwatch Illustration (Floats gently)
             Image(
                 painter = painterResource(id = R.drawable.bluestopwatchwithpinkarrow),
                 contentDescription = "Blue stopwatch with pink arrow",
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
                     .align(alignment = Alignment.TopStart)
-                    .offset(x = 100.dp * scale, y = 55.dp * scale)
+                    .offset(x = 100.dp * scale, y = 55.dp * scale + float1.dp)
                     .requiredWidth(width = 60.dp * scale)
                     .requiredHeight(height = 74.dp * scale)
             )
 
-            // Small Blue Top Dot
+            // Small Blue Top Dot (Floats gently)
             Box(
                 modifier = Modifier
                     .align(alignment = Alignment.TopStart)
-                    .offset(x = 265.dp * scale, y = 70.dp * scale)
+                    .offset(x = 265.dp * scale, y = 70.dp * scale + float2.dp)
                     .requiredSize(size = 10.dp * scale)
                     .clip(shape = CircleShape)
                     .background(color = Color(0xFF92DEFF))
             )
 
-            // Small Purple Top Dot
+            // Small Purple Top Dot (Floats gently)
             Box(
                 modifier = Modifier
                     .align(alignment = Alignment.TopStart)
-                    .offset(x = 210.dp * scale, y = 90.dp * scale)
+                    .offset(x = 210.dp * scale, y = 90.dp * scale + float1.dp)
                     .requiredSize(size = 6.dp * scale)
                     .clip(shape = CircleShape)
                     .background(color = Color(0xFFBE9FFF))
             )
 
-            // Desk Calendar Illustration
+            // Desk Calendar Illustration (Floats gently)
             Image(
                 painter = painterResource(id = R.drawable.bluedeskcalendar),
                 contentDescription = "Blue desk calendar",
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
                     .align(alignment = Alignment.TopStart)
-                    .offset(x = 268.dp * scale, y = 130.dp * scale)
+                    .offset(x = 268.dp * scale, y = 130.dp * scale + float2.dp)
                     .requiredWidth(width = 48.dp * scale)
                     .requiredHeight(height = 42.dp * scale)
                     .rotate(degrees = -12.86f)
             )
 
-            // Central Hero Illustration: Female sitting with laptop on floor
+            // --- STATIONARY CENTRAL HERO IMAGE (Female sitting with laptop & cup on floor) ---
             Image(
                 painter = painterResource(id = R.drawable.female),
                 contentDescription = "Female sitting on the floor with cup in hand and laptop on leg",
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
                     .align(alignment = Alignment.TopStart)
-                    .offset(x = 108.dp * scale, y = 135.dp * scale)
+                    .offset(x = 108.dp * scale, y = 135.dp * scale) // STATIONARY: No floating offset applied!
                     .requiredWidth(width = 210.dp * scale)
                     .requiredHeight(height = 240.dp * scale)
             )
 
-            // Pie Chart Illustration
+            // Pie Chart Illustration (Floats gently)
             Image(
                 painter = painterResource(id = R.drawable.piechart),
                 contentDescription = "Pie chart",
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
                     .align(alignment = Alignment.TopStart)
-                    .offset(x = 75.dp * scale, y = 175.dp * scale)
+                    .offset(x = 75.dp * scale, y = 175.dp * scale + float1.dp)
                     .requiredSize(size = 40.dp * scale)
             )
 
-            // Smartphone Notifications Illustration Stack
+            // Smartphone Notifications Stack (Floats gently)
             Image(
                 painter = painterResource(id = R.drawable.multicoloredsmartphonenotifications),
                 contentDescription = "Multicolored smartphone notifications",
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
                     .align(alignment = Alignment.TopStart)
-                    .offset(x = 242.dp * scale, y = 220.dp * scale)
+                    .offset(x = 242.dp * scale, y = 220.dp * scale + float2.dp)
                     .requiredWidth(width = 90.dp * scale)
                     .requiredHeight(height = 62.dp * scale)
                     .rotate(degrees = -180f)
             )
 
-            // Vase with Tulips & Glasses Illustration
+            // Vase with Tulips & Glasses Illustration (Floats gently)
             Image(
                 painter = painterResource(id = R.drawable.vasewithtulipsglassesandpencil),
                 contentDescription = "Vase with tulips, glasses and pencil",
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
                     .align(alignment = Alignment.TopStart)
-                    .offset(x = 70.dp * scale, y = 280.dp * scale)
+                    .offset(x = 70.dp * scale, y = 280.dp * scale + float2.dp)
                     .requiredWidth(width = 52.dp * scale)
                     .requiredHeight(height = 74.dp * scale)
             )
 
-            // Pink Coffee Cup Illustration
+            // Pink Coffee Cup Illustration (Floats gently)
             Image(
                 painter = painterResource(id = R.drawable.closeupofpinkcoffeecup),
                 contentDescription = "Close up of pink coffee cup",
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
                     .align(alignment = Alignment.TopStart)
-                    .offset(x = 55.dp * scale, y = 315.dp * scale)
+                    .offset(x = 55.dp * scale, y = 315.dp * scale + float1.dp)
                     .requiredWidth(width = 26.dp * scale)
                     .requiredHeight(height = 32.dp * scale)
                     .rotate(degrees = -180f)
@@ -279,7 +311,7 @@ fun LetsStartScreen(
             Box(
                 modifier = Modifier
                     .align(alignment = Alignment.TopStart)
-                    .offset(x = 295.dp * scale, y = 370.dp * scale)
+                    .offset(x = 295.dp * scale, y = 370.dp * scale + float1.dp)
                     .requiredSize(size = 6.dp * scale)
                     .clip(shape = CircleShape)
                     .background(color = Color(0xFF7FFCAA))
@@ -288,7 +320,7 @@ fun LetsStartScreen(
             Box(
                 modifier = Modifier
                     .align(alignment = Alignment.TopStart)
-                    .offset(x = 260.dp * scale, y = 390.dp * scale)
+                    .offset(x = 260.dp * scale, y = 390.dp * scale + float2.dp)
                     .requiredSize(size = 10.dp * scale)
                     .clip(shape = CircleShape)
                     .background(color = Color(0xFFEAED2A))
@@ -297,7 +329,7 @@ fun LetsStartScreen(
             Box(
                 modifier = Modifier
                     .align(alignment = Alignment.TopStart)
-                    .offset(x = 145.dp * scale, y = 400.dp * scale)
+                    .offset(x = 145.dp * scale, y = 400.dp * scale + float1.dp)
                     .requiredSize(size = 10.dp * scale)
                     .clip(shape = CircleShape)
                     .background(color = Color(0xFFFFD7E4))
@@ -306,7 +338,7 @@ fun LetsStartScreen(
             Box(
                 modifier = Modifier
                     .align(alignment = Alignment.TopStart)
-                    .offset(x = 185.dp * scale, y = 415.dp * scale)
+                    .offset(x = 185.dp * scale, y = 415.dp * scale + float2.dp)
                     .requiredSize(size = 6.dp * scale)
                     .clip(shape = CircleShape)
                     .background(color = Color(0xFFA4E7F9))
