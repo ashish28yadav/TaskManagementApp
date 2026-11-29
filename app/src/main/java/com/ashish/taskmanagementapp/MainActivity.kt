@@ -14,7 +14,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.ashish.taskmanagementapp.ui.home.HomeScreen
+import com.ashish.taskmanagementapp.ui.home.NavTab
 import com.ashish.taskmanagementapp.ui.start.LetsStartScreen
+import com.ashish.taskmanagementapp.ui.task.TodaysTasksScreen
 import com.ashish.taskmanagementapp.ui.theme.TaskManagementAppTheme
 
 class MainActivity : ComponentActivity() {
@@ -42,7 +44,7 @@ class MainActivity : ComponentActivity() {
                                     Toast.makeText(this, "Notifications clicked", Toast.LENGTH_SHORT).show()
                                 },
                                 onViewTaskClick = {
-                                    Toast.makeText(this, "View Today's Tasks clicked", Toast.LENGTH_SHORT).show()
+                                    currentScreen = "tasks"
                                 },
                                 onProjectClick = { project ->
                                     Toast.makeText(this, "Selected: ${project.title}", Toast.LENGTH_SHORT).show()
@@ -54,7 +56,35 @@ class MainActivity : ComponentActivity() {
                                     Toast.makeText(this, "Create New Task clicked", Toast.LENGTH_SHORT).show()
                                 },
                                 onTabSelected = { tab ->
-                                    Toast.makeText(this, "Navigated to: ${tab.name}", Toast.LENGTH_SHORT).show()
+                                    if (tab == NavTab.CALENDAR) {
+                                        currentScreen = "tasks"
+                                    } else {
+                                        Toast.makeText(this, "Navigated to: ${tab.name}", Toast.LENGTH_SHORT).show()
+                                    }
+                                }
+                            )
+                        }
+                        "tasks" -> {
+                            TodaysTasksScreen(
+                                modifier = Modifier.padding(innerPadding),
+                                onBackClick = {
+                                    currentScreen = "home"
+                                },
+                                onNotificationClick = {
+                                    Toast.makeText(this, "Notifications clicked", Toast.LENGTH_SHORT).show()
+                                },
+                                onTaskClick = { task ->
+                                    Toast.makeText(this, "Selected Task: ${task.title}", Toast.LENGTH_SHORT).show()
+                                },
+                                onAddClick = {
+                                    Toast.makeText(this, "Create New Task clicked", Toast.LENGTH_SHORT).show()
+                                },
+                                onTabSelected = { tab ->
+                                    if (tab == NavTab.HOME) {
+                                        currentScreen = "home"
+                                    } else {
+                                        Toast.makeText(this, "Navigated to: ${tab.name}", Toast.LENGTH_SHORT).show()
+                                    }
                                 }
                             )
                         }
