@@ -4,7 +4,7 @@ import androidx.compose.ui.graphics.Color
 import com.ashish.taskmanagementapp.R
 
 /**
- * Data models for Home Dashboard matching target design specifications.
+ * Data models for Home Dashboard utilizing clean vector icon resources.
  */
 data class UserProfile(
     val name: String = "Livia Vaccaro",
@@ -20,6 +20,7 @@ data class ProjectItem(
     val progress: Float, // 0.0 to 1.0
     val progressColor: Color,
     val iconRes: Int,
+    val iconTint: Color,
     val backgroundColor: Color,
     val iconBackgroundColor: Color
 )
@@ -31,6 +32,7 @@ data class TaskGroupItem(
     val progress: Float, // 0.0 to 1.0
     val progressColor: Color,
     val iconRes: Int,
+    val iconTint: Color,
     val iconBackgroundColor: Color
 )
 
@@ -42,7 +44,7 @@ enum class NavTab {
 }
 
 /**
- * Sample Data matching the exact target design screenshot.
+ * Sample Data matching target design screenshot.
  */
 object HomeSampleData {
     val sampleUser = UserProfile()
@@ -55,6 +57,7 @@ object HomeSampleData {
             progress = 0.70f,
             progressColor = Color(0xFF007AFF),
             iconRes = R.drawable.briefcase,
+            iconTint = Color(0xFFFF527B),
             backgroundColor = Color(0xFFE8F4FE),
             iconBackgroundColor = Color(0xFFFFEAEF)
         ),
@@ -65,6 +68,7 @@ object HomeSampleData {
             progress = 0.52f,
             progressColor = Color(0xFFFF6B4A),
             iconRes = R.drawable.useroctagon,
+            iconTint = Color(0xFFFF6B4A),
             backgroundColor = Color(0xFFFFF0E6),
             iconBackgroundColor = Color(0xFFFFE5D9)
         ),
@@ -75,6 +79,7 @@ object HomeSampleData {
             progress = 0.87f,
             progressColor = Color(0xFF7E57C2),
             iconRes = R.drawable.book,
+            iconTint = Color(0xFF7E57C2),
             backgroundColor = Color(0xFFF3E8FF),
             iconBackgroundColor = Color(0xFFE2CCFF)
         )
@@ -88,6 +93,7 @@ object HomeSampleData {
             progress = 0.70f,
             progressColor = Color(0xFFFF527B),
             iconRes = R.drawable.briefcase,
+            iconTint = Color(0xFFFF527B),
             iconBackgroundColor = Color(0xFFFFEAEF)
         ),
         TaskGroupItem(
@@ -97,6 +103,7 @@ object HomeSampleData {
             progress = 0.52f,
             progressColor = Color(0xFF6C38FF),
             iconRes = R.drawable.useroctagon,
+            iconTint = Color(0xFF6C38FF),
             iconBackgroundColor = Color(0xFFEAE5FF)
         ),
         TaskGroupItem(
@@ -106,6 +113,7 @@ object HomeSampleData {
             progress = 0.87f,
             progressColor = Color(0xFFFF8A00),
             iconRes = R.drawable.book,
+            iconTint = Color(0xFFFF8A00),
             iconBackgroundColor = Color(0xFFFFE8D6)
         ),
         TaskGroupItem(
@@ -115,6 +123,7 @@ object HomeSampleData {
             progress = 0.87f,
             progressColor = Color(0xFFECB800),
             iconRes = R.drawable.book,
+            iconTint = Color(0xFFECB800),
             iconBackgroundColor = Color(0xFFFFFDE7)
         )
     )

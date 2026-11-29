@@ -1,7 +1,6 @@
 package com.ashish.taskmanagementapp.ui.home.components
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,13 +11,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -30,8 +27,8 @@ import com.ashish.taskmanagementapp.ui.theme.AppColors
 import com.ashish.taskmanagementapp.ui.theme.AppTypes
 
 /**
- * Top Profile Section Composable matching target design image.
- * Renders user avatar photo, greeting, user name, and bell notification icon with purple dot.
+ * Top Profile Section Composable rendering original notification bell PNG asset (img.png)
+ * and Livia Vaccaro circular profile picture.
  */
 @Composable
 fun ProfileHeader(
@@ -45,7 +42,7 @@ fun ProfileHeader(
             .padding(horizontal = 24.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Livia Vaccaro Circular Profile Avatar
+        // Livia Vaccaro Avatar Photo
         Image(
             painter = painterResource(id = userProfile.profileImageRes),
             contentDescription = "User profile picture",
@@ -79,7 +76,7 @@ fun ProfileHeader(
             )
         }
 
-        // Notification Bell Icon with Purple Indicator Dot
+        // Notification Bell Icon rendered using direct Image PNG asset (img.png)
         Box(
             modifier = Modifier
                 .size(40.dp)
@@ -87,23 +84,11 @@ fun ProfileHeader(
                 .clickable(onClick = onNotificationClick),
             contentAlignment = Alignment.Center
         ) {
-            Icon(
-                painter = painterResource(id = R.drawable.notification),
+            Image(
+                painter = painterResource(id = R.drawable.img),
                 contentDescription = "Notifications",
-                tint = AppColors.color_Color_Black,
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(28.dp)
             )
-
-            if (userProfile.hasNotifications) {
-                Box(
-                    modifier = Modifier
-                        .size(8.dp)
-                        .align(Alignment.TopEnd)
-                        .padding(top = 2.dp, end = 2.dp)
-                        .clip(CircleShape)
-                        .background(Color(0xFF5E3BF6))
-                )
-            }
         }
     }
 }

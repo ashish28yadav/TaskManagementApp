@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,7 +31,7 @@ import com.ashish.taskmanagementapp.ui.home.NavTab
 import com.ashish.taskmanagementapp.ui.theme.AppColors
 
 /**
- * Figma-generated Bottom Navigation Group component matching exact design snippet.
+ * Figma-generated Bottom Navigation Group component using original PNG icon assets.
  */
 @Composable
 fun Group5(modifier: Modifier = Modifier) {
@@ -70,41 +69,40 @@ fun Group5(modifier: Modifier = Modifier) {
                 .requiredSize(size = 28.dp)
         )
 
-        Icon(
-            painter = painterResource(id = R.drawable.documenttext),
+        Image(
+            painter = painterResource(id = R.drawable.img_6),
             contentDescription = "vuesax/bulk/document-text",
-            tint = Color(0xFF5E3BF6),
             modifier = Modifier
                 .align(alignment = Alignment.TopStart)
                 .offset(x = 253.dp, y = 38.dp)
+                .size(24.dp)
         )
 
-        Icon(
+        Image(
             painter = painterResource(id = R.drawable.profile2user),
             contentDescription = "vuesax/bulk/profile-2user",
-            tint = Color(0xFF5E3BF6),
             modifier = Modifier
                 .align(alignment = Alignment.TopStart)
                 .offset(x = 319.dp, y = 38.dp)
+                .size(24.dp)
         )
 
-        Icon(
-            painter = painterResource(id = R.drawable.calendar),
+        Image(
+            painter = painterResource(id = R.drawable.img_5),
             contentDescription = "vuesax/bold/calendar",
-            tint = Color(0xFF5E3BF6),
             modifier = Modifier
                 .align(alignment = Alignment.TopStart)
                 .offset(x = 99.dp, y = 38.dp)
-                .shadow(elevation = 6.dp)
+                .size(24.dp)
         )
 
-        Icon(
-            painter = painterResource(id = R.drawable.home),
+        Image(
+            painter = painterResource(id = R.drawable.img_4),
             contentDescription = "vuesax/bulk/home",
-            tint = Color(0xFF5E3BF6),
             modifier = Modifier
                 .align(alignment = Alignment.TopStart)
                 .offset(x = 32.dp, y = 38.dp)
+                .size(24.dp)
         )
     }
 }
@@ -116,7 +114,7 @@ private fun Group5Preview() {
 }
 
 /**
- * Responsive, interactive Bottom Navigation Bar Composable for production app.
+ * Responsive, interactive Bottom Navigation Bar Composable utilizing original PNG icon assets.
  */
 @Composable
 fun BottomNavigationBar(
@@ -154,16 +152,16 @@ fun BottomNavigationBar(
                 horizontalArrangement = Arrangement.SpaceAround,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Home Tab
+                // Home Tab (img_4.png)
                 NavItem(
-                    iconRes = R.drawable.home,
+                    iconRes = R.drawable.img_4,
                     isSelected = selectedTab == NavTab.HOME,
                     onClick = { onTabSelected(NavTab.HOME) }
                 )
 
-                // Calendar Tab
+                // Calendar Tab (img_5.png)
                 NavItem(
-                    iconRes = R.drawable.calendar,
+                    iconRes = R.drawable.img_5,
                     isSelected = selectedTab == NavTab.CALENDAR,
                     onClick = { onTabSelected(NavTab.CALENDAR) }
                 )
@@ -171,14 +169,14 @@ fun BottomNavigationBar(
                 // Spacer for central floating Add button
                 Box(modifier = Modifier.size(52.dp))
 
-                // Documents Tab
+                // Documents Tab (img_6.png)
                 NavItem(
-                    iconRes = R.drawable.documenttext,
+                    iconRes = R.drawable.img_6,
                     isSelected = selectedTab == NavTab.DOCUMENTS,
                     onClick = { onTabSelected(NavTab.DOCUMENTS) }
                 )
 
-                // Profile Tab
+                // Profile Tab (profile2user)
                 NavItem(
                     iconRes = R.drawable.profile2user,
                     isSelected = selectedTab == NavTab.PROFILE,
@@ -197,11 +195,10 @@ fun BottomNavigationBar(
                 .clickable(onClick = onAddClick),
             contentAlignment = Alignment.Center
         ) {
-            Icon(
+            Image(
                 painter = painterResource(id = R.drawable.add),
                 contentDescription = "Add new task",
-                tint = Color.White,
-                modifier = Modifier.size(26.dp)
+                modifier = Modifier.size(28.dp)
             )
         }
     }
@@ -213,8 +210,6 @@ private fun NavItem(
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
-    val tint = if (isSelected) AppColors.color_Color_Primary else Color(0xFF8B85C1)
-
     Box(
         modifier = Modifier
             .size(46.dp)
@@ -222,11 +217,10 @@ private fun NavItem(
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        Icon(
+        Image(
             painter = painterResource(id = iconRes),
             contentDescription = null,
-            tint = tint,
-            modifier = Modifier.size(24.dp)
+            modifier = Modifier.size(28.dp)
         )
     }
 }

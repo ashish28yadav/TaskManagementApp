@@ -128,7 +128,7 @@ fun TaskGroupCard(
                 Icon(
                     painter = painterResource(id = taskGroup.iconRes),
                     contentDescription = taskGroup.title,
-                    tint = Color.Unspecified,
+                    tint = taskGroup.iconTint,
                     modifier = Modifier.size(22.dp)
                 )
             }

@@ -146,7 +146,7 @@ fun ProjectProgressCard(
                     Icon(
                         painter = painterResource(id = project.iconRes),
                         contentDescription = project.category,
-                        tint = Color.Unspecified,
+                        tint = project.iconTint,
                         modifier = Modifier.size(18.dp)
                     )
                 }
