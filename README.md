@@ -1,4 +1,4 @@
-# 📱 Task Management & To-Do List Application (Auspify)
+# 📱 Task Management & To-Do List Application
 
 [![Android](https://img.shields.io/badge/Platform-Android-green.svg?logo=android)](https://www.android.com)
 [![Kotlin](https://img.shields.io/badge/Language-Kotlin%202.2.10-purple.svg?logo=kotlin)](https://kotlinlang.org/)
@@ -18,46 +18,93 @@ All screens have been faithfully implemented according to Figma specifications w
 
 <table align="center">
   <tr>
-    <td align="center" width="33%"><b>1. Onboarding & Start</b></td>
-    <td align="center" width="33%"><b>2. Home Dashboard</b></td>
-    <td align="center" width="33%"><b>3. Today's Tasks</b></td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="docs/screenshots/start_screen.png" width="240" alt="Start Screen" style="border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);"/>
+    <td align="center" width="33%">
+      <b>1. Onboarding & Start</b>
     </td>
-    <td align="center">
-      <img src="docs/screenshots/home_screen.png" width="240" alt="Home Screen" style="border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);"/>
+    <td align="center" width="33%">
+      <b>2. Home Dashboard</b>
     </td>
-    <td align="center">
-      <img src="docs/screenshots/todays_tasks.png" width="240" alt="Today's Tasks" style="border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);"/>
+    <td align="center" width="33%">
+      <b>3. Today's Tasks</b>
     </td>
   </tr>
   <tr>
-    <td align="center"><i>Subtle floating 3D icons & CTA</i></td>
-    <td align="center"><i>Productivity Summary, In-Progress & Groups</i></td>
-    <td align="center"><i>Interactive Date Selector & Filter Chips</i></td>
-  </tr>
-  <tr>
-    <td align="center" width="33%"><b>4. Add Project Form</b></td>
-    <td align="center" width="33%"><b>5. Documents & Files</b></td>
-    <td align="center" width="33%"><b>6. My Profile & Settings</b></td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/bc9b9fb3-c841-411e-882d-9e9635269fa8"
+           width="190"
+           alt="Start Screen"
+           style="border-radius: 14px;"/>
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/7098a071-8c59-480e-a7e0-2b8b054e4277"
+           width="190"
+           alt="Home Dashboard"
+           style="border-radius: 14px;"/>
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/b5913619-e67b-41f4-9651-85ae9302f7f8"
+           width="190"
+           alt="Today's Tasks"
+           style="border-radius: 14px;"/>
+    </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="docs/screenshots/add_project.png" width="240" alt="Add Project" style="border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);"/>
+      <i>Welcome Screen & Onboarding</i>
     </td>
     <td align="center">
-      <img src="docs/screenshots/documents_screen.png" width="240" alt="Documents Screen" style="border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);"/>
+      <i>Productivity Summary & Task Groups</i>
     </td>
     <td align="center">
-      <img src="docs/screenshots/profile_screen.png" width="240" alt="Profile Screen" style="border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);"/>
+      <i>Date Selector & Task Filters</i>
+    </td>
+  </tr>
+
+  <tr>
+    <td colspan="3"><br/></td>
+  </tr>
+
+  <tr>
+    <td align="center" width="33%">
+      <b>4. Add Project Form</b>
+    </td>
+    <td align="center" width="33%">
+      <b>5. Documents & Files</b>
+    </td>
+    <td align="center" width="33%">
+      <b>6. My Profile & Settings</b>
     </td>
   </tr>
   <tr>
-    <td align="center"><i>Form Validation & Success Dialog</i></td>
-    <td align="center"><i>Project Documents, Size & Metadata</i></td>
-    <td align="center"><i>User Stats, Avatar & Account Options</i></td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/39c29871-aa43-415f-80f8-71f89439f357"
+           width="190"
+           alt="Add Project"
+           style="border-radius: 14px;"/>
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/9e86f9e6-e24f-4b8e-ad7e-8cdf13479580"
+           width="190"
+           alt="Documents and Files"
+           style="border-radius: 14px;"/>
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/96b3f90d-432e-4369-b037-dc1fcff6ff71"
+           width="190"
+           alt="My Profile"
+           style="border-radius: 14px;"/>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <i>Project Creation & Details</i>
+    </td>
+    <td align="center">
+      <i>Project Documents & File Management</i>
+    </td>
+    <td align="center">
+      <i>User Statistics & Account Settings</i>
+    </td>
   </tr>
 </table>
 
