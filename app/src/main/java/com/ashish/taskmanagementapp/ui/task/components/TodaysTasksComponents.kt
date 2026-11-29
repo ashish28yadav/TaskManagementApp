@@ -89,10 +89,11 @@ fun TaskTopAppBar(
                 .clickable(onClick = onNotificationClick),
             contentAlignment = Alignment.Center
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.home),
+            Icon(
+                painter = painterResource(id = R.drawable.ic_notification_bell),
                 contentDescription = "Notifications",
-                modifier = Modifier.size(28.dp)
+                tint = AppColors.color_Color_Black,
+                modifier = Modifier.size(24.dp)
             )
 
             Box(

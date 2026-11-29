@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -78,7 +79,7 @@ fun ProfileHeader(
             )
         }
 
-        // Notification Bell Icon rendered using home.png
+        // Notification Bell Icon with Purple Dot
         Box(
             modifier = Modifier
                 .size(40.dp)
@@ -86,10 +87,11 @@ fun ProfileHeader(
                 .clickable(onClick = onNotificationClick),
             contentAlignment = Alignment.Center
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.home),
+            Icon(
+                painter = painterResource(id = R.drawable.ic_notification_bell),
                 contentDescription = "Notifications",
-                modifier = Modifier.size(28.dp)
+                tint = AppColors.color_Color_Black,
+                modifier = Modifier.size(24.dp)
             )
 
             if (userProfile.hasNotifications) {
